@@ -60,12 +60,12 @@ repos:
       - id: ruff-format
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 00eaed0068329eb6ca6bcb8de7b46c372d8d1c19 # frozen: 0.13.9
+    rev: 81f5f4cd875cc74ecfdfae601ae47d3fd200ad8d # frozen: 0.13.10
     hooks:
       - id: uv-lock
 
   - repo: https://github.com/ansible/ansible-lint
-    rev: b74fb6f73d234bf92672372cb1c10768e4018d16 # frozen: v26.11.0
+    rev: b5609548ec49df35aabb89b6cb71de8f398cd195 # frozen: v26.11.1
     hooks:
       - id: ansible-lint
 
@@ -91,7 +91,7 @@ repos:
       - id: markdownlint-cli2
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 01ff2602410a82dc617a0ddfc829a17f3ee23e4c # frozen: 44.257.1
+    rev: 39c9e7cbad423194612ce50ebb00bd43bec4b6e6 # frozen: 45.4.0
     hooks:
       - id: renovate-config-validator
         args: [--strict]
