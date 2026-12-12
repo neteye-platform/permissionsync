@@ -10,19 +10,19 @@ version.workspace = true
 [dependencies]
 bytes = { version = "=1.12.2", default-features = false }
 http-body-util = { version = "=0.1.5", default-features = false }
-hyper = { version = "=1.12.0", default-features = false, features = ["client", "http1"] }
+hyper = { version = "=1.13.1", default-features = false, features = ["client", "http1"] }
 hyper-tls = { version = "=0.6.0", default-features = false }
-hyper-util = { version = "=0.1.21", default-features = false, features = ["client-legacy", "http1", "tokio"] }
-josekit = { version = "=0.10.3", default-features = false }
+hyper-util = { version = "=0.1.22", default-features = false, features = ["client-legacy", "http1", "tokio"] }
+josekit = { version = "=0.11.1", default-features = false }
 native-tls = { version = "=0.2.18", default-features = false }
 permissionsync-core = { path = "../permissionsync-core", version = "=0.2.0" }
-serde = { version = "=1.0.229", default-features = false, features = ["derive", "std"] }
-serde_json = { version = "=1.0.154", default-features = false, features = ["std"] }
-tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync", "time"] }
+serde = { version = "=1.0.230", default-features = false, features = ["derive", "std"] }
+serde_json = { version = "=1.0.157", default-features = false, features = ["std"] }
+tokio = { version = "=1.54.2", default-features = false, features = ["rt", "sync", "time"] }
 
 [dev-dependencies]
 openssl = { version = "=0.10.82", default-features = false }
-tokio = { version = "=1.54.1", default-features = false, features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "test-util"] }
+tokio = { version = "=1.54.2", default-features = false, features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "test-util"] }
 tokio-native-tls = { version = "=0.3.1", default-features = false }
 
 [lints]
