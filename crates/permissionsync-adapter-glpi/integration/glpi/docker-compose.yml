@@ -1,6 +1,6 @@
 services:
   db:
-    image: mariadb:13.0.2@sha256:54f493ea0d60b621a5bff84e5b20100f8b86b6efa6b79158e04756c5194a5e4d
+    image: mariadb:13.1.2@sha256:396c449ce655b679f6abca2ecbcf7c2dfe1df233b3f22d83f2db17d5fcd1006c
     environment:
       MARIADB_ROOT_PASSWORD: ${GLPI_TEST_DB_ROOT_PASSWORD:?db root password required}
       MARIADB_DATABASE: glpi
@@ -15,7 +15,7 @@ services:
       - /var/lib/mysql
 
   glpi:
-    image: glpi/glpi:11.0.13@sha256:2ccf03228a6108cac4a1ceb4f169160174badc236f9decc3749361d43e5104cb
+    image: glpi/glpi:11.0.14@sha256:0a9ed79170c5d37249f8eb972cc59fa2ca436524571a7b9bc99829a85429cfda
     depends_on:
       db:
         condition: service_healthy
@@ -43,7 +43,7 @@ services:
       - "127.0.0.1::80"
 
   tls-proxy:
-    image: nginx:1.31.9@sha256:84f7876d21d154885f99554d7ae325d8c2213f9169726ea7ab60642f2573a787
+    image: nginx:1.31.11@sha256:cacb487b866d9ff19a3c0080eff3cd5279eb9fdf7cb87a8d7b2a48670c558d05
     depends_on:
       glpi:
         condition: service_healthy
@@ -55,7 +55,7 @@ services:
       - "127.0.0.1::8443"
 
   cleanup-proxy:
-    image: nginx:1.31.9@sha256:84f7876d21d154885f99554d7ae325d8c2213f9169726ea7ab60642f2573a787
+    image: nginx:1.31.11@sha256:cacb487b866d9ff19a3c0080eff3cd5279eb9fdf7cb87a8d7b2a48670c558d05
     depends_on:
       glpi:
         condition: service_healthy
