@@ -587,9 +587,11 @@ fn the_release_documentation_describes_latest_as_mutable() {
 
 /// The scanner policy for the deployment contract is configuration, not
 /// suppression: KSV0125 stays enabled for every workload in this repository
-/// and only its generic trusted-registry data is replaced. This asserts the
-/// checked-in policy stays that narrow; it deliberately does not reimplement
-/// Trivy's own rule, which `integration` scanning in CI evaluates for real.
+/// and only its generic trusted-registry data is replaced. The only ignore is
+/// DS-0026 for the Dockerfile, scoped by path and with its reason. This asserts
+/// the checked-in policy stays that narrow; it deliberately does not
+/// reimplement Trivy's own rule, which `integration` scanning in CI evaluates
+/// for real.
 #[test]
 fn the_trivy_policy_narrows_ksv0125_instead_of_suppressing_it() {
     assert!(
@@ -607,8 +609,54 @@ fn the_trivy_policy_narrows_ksv0125_instead_of_suppressing_it() {
         .collect();
     assert_eq!(
         declared,
-        BTreeSet::from(["rego", "ksv0125"]),
-        "trivy.yaml must declare nothing beyond the Rego data path and the KSV0125 data"
+        BTreeSet::from(["ignorefile", "rego", "ksv0125"]),
+        "trivy.yaml must declare nothing beyond the ignore file, the Rego data path and the \
+         KSV0125 data"
+    );
+    assert_eq!(
+        field(&configuration, &["ignorefile"]).as_str(),
+        Some(".trivyignore.yaml"),
+        "trivy.yaml must load the repository's .trivyignore.yaml"
+    );
+
+    let ignores: Value =
+        yaml_serde::from_str(&read(".trivyignore.yaml")).expect(".trivyignore.yaml parses as YAML");
+    let ignored_sections: BTreeSet<&str> = ignores
+        .as_mapping()
+        .expect(".trivyignore.yaml is a mapping")
+        .iter()
+        .filter_map(|(key, _)| key.as_str())
+        .collect();
+    assert_eq!(
+        ignored_sections,
+        BTreeSet::from(["misconfigurations"]),
+        ".trivyignore.yaml must ignore misconfigurations only"
+    );
+    let ignored = field(&ignores, &["misconfigurations"])
+        .as_sequence()
+        .expect("misconfigurations is a sequence");
+    assert_eq!(ignored.len(), 1, "exactly one misconfiguration is ignored");
+    assert_eq!(
+        field(&ignored[0], &["id"]).as_str(),
+        Some("DS-0026"),
+        "only DS-0026, the Dockerfile HEALTHCHECK check, is ignored"
+    );
+    let ignored_paths: Vec<&str> = field(&ignored[0], &["paths"])
+        .as_sequence()
+        .expect("the DS-0026 ignore is scoped by paths")
+        .iter()
+        .filter_map(Value::as_str)
+        .collect();
+    assert_eq!(
+        ignored_paths,
+        ["Dockerfile"],
+        "the DS-0026 ignore applies to the Dockerfile only"
+    );
+    assert!(
+        field(&ignored[0], &["statement"])
+            .as_str()
+            .is_some_and(|statement| !statement.trim().is_empty()),
+        "the DS-0026 ignore states its reason"
     );
 
     let data_paths: Vec<&str> = field(&configuration, &["rego", "data"])
