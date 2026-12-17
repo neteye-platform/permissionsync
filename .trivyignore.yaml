@@ -1,0 +1,8 @@
+misconfigurations:
+  - id: DS-0026
+    paths:
+      - Dockerfile
+    statement: >-
+      Kubernetes is the only supported platform (ADR-0006) and ignores
+      HEALTHCHECK; it probes GET /healthz and /readyz instead. The distroless
+      image has no shell or HTTP client to run a probe command.
