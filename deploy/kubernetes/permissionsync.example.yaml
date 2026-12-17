@@ -23,6 +23,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: permissionsync
+  # A dedicated namespace keeps the workload apart from anything in "default".
+  namespace: permissionsync
   labels:
     app.kubernetes.io/name: permissionsync
 spec:
