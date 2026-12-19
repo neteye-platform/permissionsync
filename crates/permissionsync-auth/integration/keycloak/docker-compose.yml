@@ -6,7 +6,7 @@ services:
     # The one supported Keycloak release this repository exercises, pinned by
     # exact release tag and immutable digest. Renovate proposes both together;
     # an upgrade PR must run this contract suite before merge.
-    image: quay.io/keycloak/keycloak:26.8.2@sha256:8671e6d0c04be1cbad611282a4f01180c548af08a2b028686b00245e90c24406
+    image: quay.io/keycloak/keycloak:26.8.3@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222
     command: ["start-dev"]
     environment:
       KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_TEST_ADMIN_USERNAME:?admin username required}
@@ -41,7 +41,7 @@ services:
   # certificate and hostname verification stay exactly as they are on the
   # direct port.
   outage-proxy:
-    image: docker.io/library/nginx:1.31.9@sha256:84f7876d21d154885f99554d7ae325d8c2213f9169726ea7ab60642f2573a787
+    image: docker.io/library/nginx:1.31.11@sha256:b7045cf4e8f06ed868be035be6769cf74868104a44c0f137edb65385c9ebbae1
     depends_on:
       keycloak:
         condition: service_started
