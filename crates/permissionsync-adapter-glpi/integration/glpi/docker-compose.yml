@@ -15,7 +15,7 @@ services:
       - /var/lib/mysql
 
   glpi:
-    image: glpi/glpi:11.0.13@sha256:66e14a3be8ab0f6a99e1fd2bb057b9e4e0a1d47e63748d713cbaad32fb438006
+    image: glpi/glpi:12.0.3@sha256:6fe8f06ff17efa166040753f7f0024d7a4368a68b271f97954aff7edc1b42553
     depends_on:
       db:
         condition: service_healthy
